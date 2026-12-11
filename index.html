@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f2a65a" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="陽だまり学園" />
+<link rel="manifest" href="assets/manifest.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+<title>陽だまり学園</title>
+<script id="hatch-space-target">
+  (() => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const root = document.documentElement;
+    const target = params.get("hatch_target");
+    if (target === "tv" || target === "charm") root.dataset.hatchTarget = target;
+    const widget = params.get("hatch_view") === "widget";
+    root.dataset.hatchView = widget ? "widget" : "app";
+    if (widget) {
+      root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+      root.dataset.hatchInstance = params.get("hatch_instance") || "";
+      const sizes = ["small", "medium", "large", "watch", "watch_round"];
+      root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+      const style = document.createElement("style");
+      style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+      document.head.prepend(style);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fff6e9;
+    --bg-soft: #ffedd3;
+    --surface: #fffdf8;
+    --surface-2: #fff3df;
+    --ink: #4a3428;
+    --ink-soft: #8a6d5c;
+    --line: #f0dcc0;
+    --accent: #e8833a;
+    --accent-ink: #b85a17;
+    --paw: #f28bb4;
+    --paw-deep: #e05a8d;
+    --morning: #f6a24b; --morning-bg: #fff0da;
+    --day: #4aa3c7;     --day-bg: #e3f2f8;
+    --night: #7a6fc0;   --night-bg: #ebe8f8;
+    --good: #5da85f;
+    --shadow: 0 10px 30px rgba(184, 110, 40, .14);
+    --radius: 22px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #221a2e;
+      --bg-soft: #2b2139;
+      --surface: #2e2440;
+      --surface-2: #382c4e;
+      --ink: #f6e9dc;
+      --ink-soft: #c9b3a6;
+      --line: #4a3a63;
+      --accent: #f2a65a;
+      --accent-ink: #ffc98f;
+      --paw: #f49ac1;
+      --paw-deep: #f78fb8;
+      --morning: #f6b06b; --morning-bg: #3d2c33;
+      --day: #7cc4e2;     --day-bg: #26374a;
+      --night: #b3a8e8;   --night-bg: #342c55;
+      --good: #93d196;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+    background:
+      radial-gradient(560px 320px at 12% -60px, var(--bg-soft), transparent 70%),
+      radial-gradient(520px 300px at 96% 120px, var(--bg-soft), transparent 70%),
+      var(--bg);
+    color: var(--ink);
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button { font: inherit; cursor: pointer; color: inherit; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 18px 16px 56px; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid; grid-template-columns: 1.05fr .95fr; gap: 0;
+    background: var(--surface); border: 2px solid var(--line);
+    border-radius: 28px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .hero-text { padding: 26px 26px 22px; display: flex; flex-direction: column; justify-content: center; }
+  .hero h1 {
+    font-family: "Kaisei Decol", serif; font-weight: 700;
+    font-size: clamp(34px, 6vw, 50px); line-height: 1.15; margin: 0 0 8px; letter-spacing: .04em;
+  }
+  .hero h1 .sun { color: var(--accent); }
+  .hero p.lead { margin: 0 0 16px; color: var(--ink-soft); font-size: 16px; line-height: 1.75; font-weight: 700; }
+  .rule {
+    display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+    background: var(--surface-2); border: 2px dashed var(--accent);
+    border-radius: 999px; padding: 8px 16px 8px 12px; font-weight: 900; font-size: 15px;
+  }
+  .rule svg { width: 26px; height: 26px; flex: none; }
+  .hero-img { min-height: 240px; }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; display: block; }
+
+  /* ---------- date nav ---------- */
+  .datenav { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 22px 0 4px; }
+  .datenav button {
+    min-width: 44px; min-height: 44px; border-radius: 999px;
+    border: 2px solid var(--line); background: var(--surface);
+    font-size: 18px; font-weight: 900; color: var(--accent-ink);
+  }
+  .datenav button:disabled { opacity: .35; cursor: default; }
+  .datenav .today-btn { padding: 0 16px; font-size: 14px; }
+  .date-label { font-size: 20px; font-weight: 900; min-width: 190px; text-align: center; }
+  .date-label small { display: block; font-size: 12.5px; color: var(--ink-soft); font-weight: 700; margin-top: 1px; }
+
+  /* ---------- cat comment ---------- */
+  .cat-say {
+    display: flex; gap: 14px; align-items: flex-start;
+    margin: 16px 0 6px; padding: 16px 18px;
+    background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .cat-face {
+    flex: none; width: 58px; height: 58px; border-radius: 50%;
+    overflow: hidden; border: 3px solid var(--bg-soft);
+  }
+  .cat-face img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 42%; transform: scale(2.3); transform-origin: 62% 42%; }
+  .cat-say .who { font-size: 12.5px; font-weight: 900; color: var(--accent-ink); letter-spacing: .08em; margin-bottom: 3px; }
+  .cat-say .msg { font-size: 17.5px; line-height: 1.75; font-weight: 700; min-height: 3.5em; }
+  .cat-say .msg.pop { animation: msgpop .45s ease; }
+  @keyframes msgpop { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
+
+  /* ---------- progress ---------- */
+  .progress {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    margin: 14px 0 4px; padding: 14px 18px;
+    background: var(--surface-2); border-radius: var(--radius); border: 2px solid var(--line);
+  }
+  .progress .paws { display: flex; gap: 8px; align-items: center; }
+  .progress .paws svg { width: 38px; height: 38px; }
+  .progress .paw-slot { color: var(--line); transition: color .3s, transform .3s; }
+  .progress .paw-slot.on { color: var(--paw-deep); transform: rotate(-8deg) scale(1.12); }
+  .progress .paw-slot.on:nth-child(2) { transform: rotate(6deg) scale(1.12); }
+  .progress .paw-slot.on:nth-child(3) { transform: rotate(-4deg) scale(1.12); }
+  .progress .p-text { font-weight: 900; font-size: 16px; line-height: 1.6; }
+  .progress .p-text small { display: block; font-weight: 700; color: var(--ink-soft); font-size: 13px; }
+  .hanamaru-badge { margin-left: auto; width: 84px; height: 84px; flex: none; display: none; }
+  .hanamaru-badge.show { display: block; animation: badgepop .55s cubic-bezier(.2,1.6,.4,1) forwards; }
+  @keyframes badgepop { 0% { transform: scale(.4) rotate(-24deg); opacity: 0; } 100% { transform: scale(1) rotate(-10deg); opacity: 1; } }
+  .bonus-paws { font-weight: 900; color: var(--paw-deep); font-size: 14px; }
+
+  /* ---------- sections ---------- */
+  .section { margin-top: 26px; }
+  .section-head { display: flex; align-items: baseline; gap: 12px; margin: 0 4px 12px; flex-wrap: wrap; }
+  .section-head h2 { font-family: "Kaisei Decol", serif; font-size: 24px; margin: 0; letter-spacing: .05em; }
+  .section-head .sub { color: var(--ink-soft); font-weight: 700; font-size: 13.5px; }
+  .section-head .dot { width: 16px; height: 16px; border-radius: 50%; align-self: center; flex: none; }
+  .sec-morning .dot { background: var(--morning); } .sec-morning h2 { color: var(--morning); }
+  .sec-day .dot { background: var(--day); }         .sec-day h2 { color: var(--day); }
+  .sec-night .dot { background: var(--night); }     .sec-night h2 { color: var(--night); }
+  .items { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .item {
+    display: flex; align-items: center; gap: 14px; text-align: left;
+    min-height: 72px; padding: 12px 16px 12px 14px;
+    background: var(--surface); border: 2px solid var(--line); border-radius: 20px;
+    transition: border-color .25s, background .25s, transform .15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .item:active { transform: scale(.98); }
+  .item .paw-wrap {
+    flex: none; width: 52px; height: 52px; border-radius: 50%;
+    display: grid; place-items: center; color: var(--line);
+    background: var(--surface-2); transition: all .25s;
+  }
+  .sec-morning .item .paw-wrap { background: var(--morning-bg); }
+  .sec-day .item .paw-wrap { background: var(--day-bg); }
+  .sec-night .item .paw-wrap { background: var(--night-bg); }
+  .item .paw-wrap svg { width: 34px; height: 34px; }
+  .item .label { font-size: 17px; font-weight: 900; line-height: 1.45; }
+  .item .note { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin-top: 1px; }
+  .item[aria-pressed="true"] { border-color: var(--paw); background: var(--surface-2); }
+  .item[aria-pressed="true"] .paw-wrap { color: #fff; background: var(--paw); }
+  .item[aria-pressed="true"] .paw-wrap svg { animation: stamp .45s cubic-bezier(.2,1.8,.4,1); }
+  @keyframes stamp { 0% { transform: scale(2.1) rotate(-18deg); opacity: 0; } 60% { transform: scale(.92) rotate(3deg); opacity: 1; } 100% { transform: scale(1) rotate(-6deg); } }
+
+  /* ---------- impression / report ---------- */
+  .diary {
+    margin-top: 30px; padding: 20px; background: var(--surface);
+    border: 2px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .diary h2 { font-family: "Kaisei Decol", serif; font-size: 22px; margin: 0 0 4px; }
+  .diary p { margin: 0 0 12px; color: var(--ink-soft); font-weight: 700; font-size: 14px; line-height: 1.7; }
+  .diary textarea {
+    width: 100%; min-height: 104px; resize: vertical;
+    font: inherit; font-size: 16.5px; line-height: 1.8; font-weight: 700;
+    color: var(--ink); background: var(--bg); border: 2px solid var(--line);
+    border-radius: 16px; padding: 14px 16px;
+  }
+  .diary textarea:focus { outline: 3px solid var(--paw); outline-offset: 1px; border-color: transparent; }
+  .diary .row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+  .report-btn {
+    min-height: 56px; padding: 0 28px; border: none; border-radius: 999px;
+    background: var(--accent); color: #fff; font-size: 17px; font-weight: 900;
+    box-shadow: 0 8px 20px rgba(232,131,58,.35);
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .report-btn svg { width: 24px; height: 24px; }
+  .report-btn:active { transform: scale(.97); }
+  .saved-note { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+
+  /* ---------- history ---------- */
+  .history { margin-top: 30px; }
+  .history h2 { font-family: "Kaisei Decol", serif; font-size: 22px; margin: 0 4px 12px; }
+  .history-list { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+  .day-chip {
+    border: 2px solid var(--line); background: var(--surface); border-radius: 18px;
+    padding: 10px 4px 9px; text-align: center; min-height: 84px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .day-chip .dow { font-size: 12px; font-weight: 900; color: var(--ink-soft); }
+  .day-chip .dnum { font-size: 19px; font-weight: 900; line-height: 1.1; }
+  .day-chip .marks { display: flex; gap: 2px; min-height: 16px; align-items: center; }
+  .day-chip .marks svg { width: 15px; height: 15px; color: var(--paw-deep); }
+  .day-chip .marks .rest { font-size: 11px; font-weight: 700; color: var(--ink-soft); }
+  .day-chip.selected { border-color: var(--accent); background: var(--surface-2); }
+  .day-chip.is-today .dnum { color: var(--accent-ink); }
+
+  /* ---------- calendar ---------- */
+  .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 4px 12px; }
+  .cal-head h2 { margin: 0; }
+  .cal-nav { display: flex; align-items: center; gap: 8px; }
+  .cal-nav button {
+    min-width: 44px; min-height: 44px; border-radius: 999px;
+    border: 2px solid var(--line); background: var(--surface);
+    font-size: 18px; font-weight: 900; color: var(--accent-ink);
+  }
+  .cal-nav button:disabled { opacity: .35; cursor: default; }
+  .cal-month { font-size: 18px; font-weight: 900; min-width: 118px; text-align: center; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .cal-dow { text-align: center; font-size: 12.5px; font-weight: 900; color: var(--ink-soft); padding: 2px 0; }
+  .cal-dow.sun { color: var(--paw-deep); } .cal-dow.sat { color: var(--day); }
+  .cal-cell {
+    border: 2px solid var(--line); background: var(--surface); border-radius: 16px;
+    min-height: 72px; padding: 7px 2px 6px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .cal-cell .dnum { font-size: 16.5px; font-weight: 900; line-height: 1.15; }
+  .cal-cell .marks { display: flex; gap: 1px; min-height: 22px; align-items: center; justify-content: center; }
+  .cal-cell .marks svg { width: 16px; height: 16px; color: var(--paw-deep); }
+  .cal-cell .marks svg.hana-mini { width: 24px; height: 24px; }
+  .cal-cell.blank { border-color: transparent; background: transparent; }
+  .cal-cell.future { opacity: .38; }
+  .cal-cell.selected { border-color: var(--accent); background: var(--surface-2); }
+  .cal-cell.is-today .dnum { color: var(--accent-ink); }
+  .cal-cell.has-hana { background: var(--surface-2); border-color: var(--paw); }
+  .cal-note { margin: 10px 4px 0; font-size: 13px; font-weight: 700; color: var(--ink-soft); line-height: 1.7; }
+  @media (max-width: 640px) {
+    .cal-grid { gap: 5px; }
+    .cal-cell { min-height: 60px; border-radius: 12px; }
+    .cal-cell .dnum { font-size: 15px; }
+    .cal-month { min-width: 104px; font-size: 16.5px; }
+  }
+
+  /* ---------- info ---------- */
+  .info {
+    margin-top: 30px; padding: 18px 20px; border-radius: var(--radius);
+    background: var(--surface-2); border: 2px dashed var(--line);
+    font-size: 14px; line-height: 1.85; font-weight: 700; color: var(--ink-soft);
+  }
+  .info strong { color: var(--ink); }
+  .info p { margin: 0 0 8px; }
+  .info p:last-child { margin-bottom: 0; }
+
+  /* ---------- hanamaru overlay ---------- */
+  .celebrate {
+    position: fixed; inset: 0; z-index: 50; display: none;
+    place-items: center; background: rgba(74,52,40,.28); backdrop-filter: blur(2px);
+    padding: 20px;
+  }
+  .celebrate.show { display: grid; }
+  .celebrate .card {
+    background: var(--surface); border-radius: 28px; padding: 28px 30px 24px;
+    text-align: center; max-width: 340px; width: 100%;
+    box-shadow: 0 24px 60px rgba(0,0,0,.25);
+    animation: cardpop .55s cubic-bezier(.2,1.6,.4,1);
+  }
+  @keyframes cardpop { 0% { transform: scale(.5) rotate(-6deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .celebrate svg.big-hana { width: 150px; height: 150px; }
+  .celebrate h3 { font-family: "Kaisei Decol", serif; font-size: 28px; margin: 6px 0 4px; }
+  .celebrate p { margin: 0 0 18px; font-weight: 700; color: var(--ink-soft); line-height: 1.7; }
+  .celebrate button {
+    min-height: 50px; padding: 0 30px; border: none; border-radius: 999px;
+    background: var(--paw-deep); color: #fff; font-size: 16px; font-weight: 900;
+  }
+  .confetti-paw { position: fixed; z-index: 51; pointer-events: none; color: var(--paw); animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(320deg); opacity: .15; } }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 12px 12px 48px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-img { order: -1; min-height: 0; height: 208px; }
+    .hero-text { padding: 20px 20px 22px; }
+    .items { grid-template-columns: 1fr; }
+    .item { min-height: 68px; }
+    .history-list { gap: 6px; }
+    .day-chip { min-height: 76px; border-radius: 14px; }
+    .date-label { min-width: 168px; font-size: 18px; }
+    .cat-say .msg { font-size: 16.5px; }
+    .hanamaru-badge { width: 60px; height: 60px; }
+    .progress { flex-wrap: nowrap; gap: 12px; padding: 14px; }
+    .progress .paws svg { width: 30px; height: 30px; }
+    .progress .p-text { flex: 1; min-width: 0; font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+
+  /* ---------- widget ---------- */
+  #widget { display: none; }
+  html[data-hatch-view="widget"] body { background: transparent; }
+  html[data-hatch-view="widget"] .wrap { display: none; }
+  html[data-hatch-view="widget"] #widget {
+    display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    height: 100dvh; padding: 24px; color: var(--ink);
+    font-family: "Zen Maru Gothic", sans-serif;
+  }
+  #widget .w-title { font-family: "Kaisei Decol", serif; font-size: 20px; font-weight: 700; }
+  #widget .w-paws { display: flex; gap: 6px; }
+  #widget .w-paws svg { width: 34px; height: 34px; color: var(--line); }
+  #widget .w-paws svg.on { color: var(--paw-deep); }
+  #widget .w-msg { font-size: 14px; line-height: 1.6; font-weight: 700; color: var(--ink-soft); }
+  html[data-hatch-size="large"] #widget .w-title { font-size: 28px; }
+  html[data-hatch-size="large"] #widget .w-paws svg { width: 48px; height: 48px; }
+  html[data-hatch-size="large"] #widget .w-msg { font-size: 17px; }
+  html[data-hatch-view="widget"][data-hatch-size="watch"] #widget,
+  html[data-hatch-view="widget"][data-hatch-size="watch_round"] #widget { align-items: center; text-align: center; padding: 24px 18px; }
+</style>
+</head>
+<body>
+
+<section id="widget" aria-label="陽だまり学園ウィジェット">
+  <div class="w-title">陽だまり学園</div>
+  <div class="w-paws" id="wPaws"></div>
+  <div class="w-msg" id="wMsg">きょうも小さく始めよう。肉球3つで花丸だよ。</div>
+</section>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-text">
+      <h1><span class="sun">陽だまり</span>学園</h1>
+      <p class="lead">ここは、少しずつ生活リズムを整える学園。<br>できた小さなことに肉球スタンプをぽんっと押して、次の一歩を見つけよう。</p>
+      <span class="rule"><span data-paw-icon></span>肉球3つで、花丸だよ</span>
+    </div>
+    <div class="hero-img">
+      <img src="assets/cat.webp" alt="陽だまりの中で丸くなって、目を細めている茶トラの猫ちゃん" />
+    </div>
+  </header>
+
+  <nav class="datenav" aria-label="日付を選ぶ">
+    <button id="prevDay" type="button" aria-label="前の日">‹</button>
+    <div class="date-label"><span id="dateMain"></span><small id="dateSub"></small></div>
+    <button id="nextDay" type="button" aria-label="次の日">›</button>
+    <button id="goToday" class="today-btn" type="button">きょう</button>
+  </nav>
+
+  <section class="cat-say" aria-live="polite">
+    <div class="cat-face"><img src="assets/cat.webp" alt="" /></div>
+    <div>
+      <div class="who">猫ちゃん先生</div>
+      <div class="msg" id="catMsg">…</div>
+    </div>
+  </section>
+
+
+  <div id="sections"></div>
+
+  <section class="progress" aria-label="きょうの肉球">
+    <div class="paws" id="progressPaws"></div>
+    <div class="p-text"><span id="progressText"></span><small id="progressSub"></small></div>
+    <div class="hanamaru-badge" id="hanamaruBadge" aria-hidden="true"></div>
+  </section>
+
+  <section class="diary">
+    <h2>きょうの感想</h2>
+    <p>まず一言書いてみよう。書いたら猫ちゃん先生が読んでくれるよ。</p>
+    <textarea id="impression" placeholder="たとえば「空がきれいだった」「ねむい一日だった」…"></textarea>
+    <div class="row">
+      <button class="report-btn" id="reportBtn" type="button"><span data-paw-icon></span>猫ちゃんに報告する</button>
+      <span class="saved-note" id="savedNote"></span>
+    </div>
+  </section>
+
+  <section class="history">
+    <div class="cal-head">
+      <h2>陽だまりカレンダー</h2>
+      <div class="cal-nav">
+        <button id="prevMonth" type="button" aria-label="前の月">‹</button>
+        <span class="cal-month" id="calMonth"></span>
+        <button id="nextMonth" type="button" aria-label="次の月">›</button>
+      </div>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <p class="cal-note">日付をタップすると、その日の記録が見られるよ。肉球のない日も記録として残るよ。次の日は、肉球1つから小さく始めよう。</p>
+  </section>
+
+  <section class="info">
+    <p><strong>このアプリについて</strong></p>
+    <p>アカウント登録はいりません。ブラウザのメニューから「ホーム画面に追加」すると、アプリみたいに開けます。</p>
+    <p>肉球と感想の記録は、サーバーではなく<strong>この端末の中</strong>に保存されます。機種変更をしたり、ブラウザのデータを消したりすると、記録も消えてしまうことがあるので気をつけてね。</p>
+  </section>
+</main>
+
+<div class="celebrate" id="celebrate" role="dialog" aria-modal="true" aria-label="花丸のお祝い">
+  <div class="card">
+    <div id="celebrateHana"></div>
+    <h3>花丸！</h3>
+    <p id="celebrateText">肉球3つ、集まったね。</p>
+    <button id="celebrateClose" type="button">やったー</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= icons ================= */
+function pawSVG(cls) {
+  return '<svg class="' + (cls || "") + '" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">' +
+    '<ellipse cx="50" cy="66" rx="24" ry="19"/>' +
+    '<ellipse cx="22" cy="44" rx="10" ry="13" transform="rotate(-18 22 44)"/>' +
+    '<ellipse cx="41" cy="32" rx="10.5" ry="14" transform="rotate(-6 41 32)"/>' +
+    '<ellipse cx="60" cy="32" rx="10.5" ry="14" transform="rotate(6 60 32)"/>' +
+    '<ellipse cx="79" cy="44" rx="10" ry="13" transform="rotate(18 79 44)"/></svg>';
+}
+function hanamaruSVG(cls) {
+  var petals = "";
+  for (var i = 0; i < 8; i++) {
+    var a = (i * 45) * Math.PI / 180;
+    var x = 60 + Math.cos(a) * 43, y = 60 + Math.sin(a) * 43;
+    petals += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="13" fill="none" stroke="#e05a8d" stroke-width="5"/>';
+  }
+  return '<svg class="' + (cls || "") + '" viewBox="0 0 120 120" aria-hidden="true">' + petals +
+    '<circle cx="60" cy="60" r="31" fill="none" stroke="#e05a8d" stroke-width="5"/>' +
+    '<text x="60" y="69" text-anchor="middle" font-size="23" font-weight="900" fill="#e05a8d" font-family="Zen Maru Gothic, sans-serif">花丸</text></svg>';
+}
+document.querySelectorAll("[data-paw-icon]").forEach(function (el) { el.innerHTML = pawSVG(); el.style.color = "var(--paw-deep)"; el.style.display = "inline-flex"; });
+document.getElementById("hanamaruBadge").innerHTML = hanamaruSVG();
+document.getElementById("celebrateHana").innerHTML = hanamaruSVG("big-hana");
+
+/* ================= items ================= */
+var SECTIONS = [
+  { id: "morning", title: "朝の陽だまり", sub: "今日が、はじまったよ", items: [
+    { id: "wake",    label: "午前中に起きれた" },
+    { id: "change1", label: "パジャマから服に着替えた" },
+    { id: "face",    label: "顔を洗えた" },
+    { id: "teeth",   label: "歯磨きをした" },
+    { id: "breakfast", label: "朝ごはんを食べれた" },
+    { id: "breath",  label: "深呼吸した" },
+    { id: "sky",     label: "空をみた" }
+  ]},
+  { id: "day", title: "昼の陽だまり", sub: "世界と、少しつながったよ", items: [
+    { id: "lunch",   label: "お昼ご飯を食べれた" },
+    { id: "air",     label: "外の空気を吸った" },
+    { id: "flower",  label: "お花をみた" },
+    { id: "move",    label: "体を動かした", note: "のび〜から始めよう" },
+    { id: "book",    label: "本や漫画を開いた", note: "まず1ページ開いてみよう" },
+    { id: "myself",  label: "自分らしい時間を過ごせた" },
+    { id: "talk",    label: "誰かと話せた", note: "まず一言から話してみよう" },
+    { id: "smileSeen", label: "誰かの笑顔をみた" }
+  ]},
+  { id: "night", title: "夜の陽だまり", sub: "今日を閉じて、明日に備えよう", items: [
+    { id: "dinner",  label: "夕飯を食べれた" },
+    { id: "smile",   label: "自分が笑顔になった" },
+    { id: "anxiety", label: "不安と向き合う時間をもてた" },
+    { id: "meditate", label: "瞑想した", note: "まず1分、目を閉じてみよう" },
+    { id: "care",    label: "自分を大切にする時間をつくった" },
+    { id: "change2", label: "服からパジャマに着替えた" }
+  ]}
+];
+
+/* ================= cat comments (120+) ================= */
+var ITEM_COMMENTS = {
+  wake: ["午前中に起きれたんだね。今日のはじまり、もう立派だよ。", "おはよう、起きてきてくれてありがとう。次は顔を洗って、朝を始めようね。"],
+  change1: ["パジャマから着替えた！今日のスイッチ、ぽんっと入ったね。", "着替えられたの、えらい。次は顔を洗ってみようか。"],
+  face: ["顔を洗えたんだね。さっぱりした顔、きっと可愛いよ。", "お水で顔を洗うの、気持ちいいよね。小さなリセット、大成功。"],
+  teeth: ["歯磨きできたね。お口の中まで、きらきらだよ。", "歯磨きは未来の自分へのプレゼント。ちゃんと渡せたね。"],
+  breakfast: ["朝ごはん食べれたんだね。体が「ありがとう」って言ってるよ。", "朝ごはん、大事なエネルギー補給。よく食べられたね。"],
+  breath: ["深呼吸、できたね。空気が体の中を、ゆっくり巡っていくよ。", "すーっ、はーっ。今の深呼吸、猫ちゃんも一緒にしたよ。"],
+  sky: ["空をみたんだね。今日の空は、どんな色だった？", "空を見上げる時間、大好き。雲は猫ちゃんの形してた？"],
+  lunch: ["お昼ご飯、食べれたね。午後の分まで、ほっと一息だよ。", "お昼を食べられたね、午後の力になるよ。次は少し外の空気を吸ってみようか。"],
+  air: ["外の空気を吸えたんだね。風がほっぺをなでてくれたかな。", "外の空気は、世界の匂いがするよね。吸いにいけてえらい。"],
+  flower: ["お花をみたんだね。お花も、見てもらえて嬉しかったと思うよ。", "花を見つける目を持ってるの、素敵だね。今日の発見だよ。"],
+  move: ["体を動かせたね。のび〜っとしたら、次は少し歩いてみようか。体は喜ぶよ。", "動けた分だけ、血がぽかぽか巡ってる。ナイスムーブ！"],
+  book: ["本や漫画を開けたね。1ページでも、物語の世界に一歩入ったんだよ。", "開いた、それがすごい。次はもう1ページだけ読んでみようか。"],
+  myself: ["自分らしい時間を過ごせたんだね。それが一番の栄養だよ。", "自分らしい時間のあとは、ごはんやお水で体も整えようね。えらいよ。"],
+  talk: ["誰かと話せたんだね。一言から始まったね。次も少し話してみようね。", "話せたの、勇気がいったかもしれないね。よくできました。"],
+  smileSeen: ["誰かの笑顔をみれたんだね。笑顔って、うつるんだよね。", "笑顔を見つけるの、上手だね。今日の宝物だよ。"],
+  dinner: ["夕飯を食べれたね。一日を締めくくる、大事なごはんだよ。", "夕飯、食べられたんだね。体も心も、ほっとしたね。"],
+  smile: ["自分が笑顔になれたんだね。その笑顔、猫ちゃんにも見せて？", "笑えた日は、いい日。小さな理由で笑えたの、素敵だね。"],
+  anxiety: ["不安と向き合う時間をもてたんだね。逃げずに見つめたの、すごい勇気だよ。", "不安と向き合えたの、本当にえらい。向き合えたあとは、深呼吸してお水を飲もうね。"],
+  meditate: ["瞑想できたね。1分集中できて、心の中に静かな池ができたよ。", "目を閉じて静かにする時間、猫ちゃんも大好き。よくできたね。"],
+  care: ["自分を大切にする時間をつくれたね。それは、すごく大事なことだよ。", "自分をいたわれたんだね。その調子で、生活のリズムも少しずつ整えていこうね。"],
+  change2: ["パジャマに着替えられたね。明日の朝に備える合図だよ。お疲れさま。", "着替え完了！明日の服を置いて、ゆっくり眠ろうね。今日もよく生きたね。"]
+};
+var COMMENTS = {
+  zero: [
+    "今日はまだ肉球がないね。もう、5分だけ寝ていよう。そのあと顔を洗おうか。",
+    "肉球はこれから集めよう。まずはお水を飲んで、深呼吸してみようか。",
+    "少し休んだら、お水を飲もう。小さな1つから今日を始めようね。",
+    "まだ空っぽの記録だね。次は歯磨きか顔洗い、どちらか1つ選んでみようか。",
+    "しんどい日だね。5分だけ目を閉じよう。そのあと、カーテンを開けて空を見てみようか。",
+    "今日は小さく始めよう。肉球1つからでいいよ、次はどれにしようか。",
+    "布団の中で少し温まったら、起き上がってお水を飲もうね。猫ちゃんも一緒にのび〜するよ。",
+    "まだゼロだね。ここから1つ増やそう。まずは深呼吸、それが今日の最初の一歩だよ。"
+  ],
+  one: [
+    "肉球1つ！それ、すごく大きい1つだよ。次はどれにしようか。",
+    "1つできたね。ゼロと1の差は、宇宙くらい大きいんだよ。次の一歩も小さく選ぼうね。",
+    "今日の肉球、ぽんっ。1つ集まったね、えらいえらい。",
+    "1つ集まったね、よくできたね。少し休んだら、もう1つ小さなことをしてみようか。",
+    "その1つが、明日の自分への手紙になるよ。",
+    "肉球1つ、キラキラしてる。次はお水を飲むか、空を見るか選んでみようか。"
+  ],
+  two: [
+    "肉球2つ！あと1つで花丸だよ。次はどれにしようか。",
+    "2つも集まったね。今日の君、なかなかやるね。",
+    "ぽん、ぽん。肉球が2つ並ぶと、可愛さ2倍だね。",
+    "2つできたね。生活のリズムが少しずつ整ってきてるよ。",
+    "あと少しで花丸。少し休んだら、最後の1つを小さく選んでみようか。",
+    "肉球2つ、順調だね。猫ちゃんのしっぽが嬉しくて揺れてるよ。"
+  ],
+  hanamaru: [
+    "肉球3つ！花丸だよ、花丸！今日の君は大優勝だね。",
+    "やった、花丸！3つ集めるの、簡単なことじゃないんだよ。",
+    "花丸、おめでとう！陽だまり学園の校長先生（猫）が認めます。",
+    "3つそろったね。胸を張って、明日の準備を少しだけしてから休もうね。",
+    "花丸のスタンプ、ぽんっ！君の一日が、ぱっと明るくなったね。",
+    "肉球3つで花丸ルール、達成！すごい、すごい。",
+    "今日の花丸は、君の頑張りの証。額に入れて飾りたいくらいだよ。",
+    "花丸だよ〜！猫ちゃん、嬉しくてゴロゴロ言ってる。"
+  ],
+  many: [
+    "花丸の上をいく肉球の数だね。今日は特別な日だよ。",
+    "肉球がいっぱい！陽だまりがまぶしいくらいだね。",
+    "すごい、ボーナス肉球まで集めてる。疲れたら少し休んで、お水を飲もうね。",
+    "今日の君は、肉球コレクターだね。大豊作だよ。",
+    "こんなに集まった日は、覚えておくといいよ。君はできる子だよ。",
+    "肉球の行列ができてる！猫ちゃん、数えるのが追いつかないよ。",
+    "花丸どころか、花束級だね。お疲れさま。少し休んだら、明日の準備をしてみようね。",
+    "いっぱいできたね。明日も肉球1つから、小さく始めようね。"
+  ],
+  morning: [
+    "おはよう。朝の陽だまりへ、ようこそ。今日も小さく始めよう。まずは顔を洗ってみようか。",
+    "朝だね。起きてここを開いてくれたね。次はお水を飲んで、朝ごはんにしようか。",
+    "おはよう、猫ちゃんはもう陽だまりで待ってたよ。まずは深呼吸してみようか。",
+    "新しい一日のはじまり。肉球1つから集めようね。次はどれにしようか。"
+  ],
+  day: [
+    "こんにちは。昼の陽だまり、ぽかぽかだよ。少し休んだら、お昼ご飯にしようか。",
+    "お昼の時間だね。ごはんは食べられたかな。まだなら、少しずつ食べ始めようね。",
+    "昼下がりの陽だまりは、一番気持ちいいんだ。15分だけお昼寝したら、起きてお水を飲もうね。",
+    "こんにちは。今日はどんな空が見えるかな。窓を開けて見てみようか。"
+  ],
+  night: [
+    "こんばんは。一日、お疲れさま。今日を振り返って、明日の準備を少ししようね。",
+    "夜だね。今日できたことを数えて、明日は肉球1つから始めようね。お疲れさま。",
+    "星が見える時間だね。今日の肉球、そっと振り返ってみようか。",
+    "こんばんは。パジャマに着替えて、明日の服を用意したら眠ろうね。"
+  ],
+  impression: [
+    "感想、読んだよ。言葉にしてくれてありがとう。君の気持ち、大事に預かるね。",
+    "書いてくれたんだね。一言でも、君の今日がここに残るよ。",
+    "感想ありがとう。猫ちゃん、君の言葉を何度も読み返してるよ。",
+    "気持ちを文字にするの、勇気がいるよね。よく書けたね。",
+    "読んだよ。嬉しいことも、しんどいことも、書いてくれてありがとう。次はお水を飲んで、少し深呼吸しようね。",
+    "君の感想、陽だまりの宝物箱に入れておくね。",
+    "言葉にできたね。言葉は心の肉球だね。次の一歩も小さく選ぼうね。",
+    "ありがとう、教えてくれて。君の今日を、一緒に覚えておくね。"
+  ],
+  comeback: [
+    "おかえり！久しぶりだね。待ってたよ。今日は肉球1つから、小さく始めようね。",
+    "久しぶり！元気だった？来てくれて嬉しいよ。今日はまず深呼吸から始めようか。",
+    "おかえりなさい。ここは君の場所だよ。今日の肉球、1つ選んでみようか。",
+    "久しぶりに顔が見れて嬉しいな。少し休んだら、お水を飲んで今日を始めようね。",
+    "おかえり。また一緒に肉球を集めようね。まずは1つ、どれにしようか。"
+  ],
+  streak: [
+    "連続で来てくれてるね。猫ちゃん、毎日会えて嬉しいよ。",
+    "続けて開いてくれてありがとう。その積み重ね、すごいことだよ。",
+    "また今日も会えたね。生活のリズムが整ってきてるね。この調子で続けようね。",
+    "毎日顔を見せてくれるの、嬉しいな。君のリズムができてきたね。",
+    "連続記録、更新中だね。明日も同じ時間に起きられるよう、夜は早めに休もうね。"
+  ],
+  uncheck: [
+    "肉球、そっと戻したね。正直な記録が一番だよ。次はできそうなものを1つ選んでみようか。",
+    "取り消しOK。間違えても、気が変わっても、選び直して次の一歩を決めようね。",
+    "うん、選び直して、小さな1つから始めようね。",
+    "次にできそうな肉球はどれかな。1つ選んで、ぽんっと押してみようね。"
+  ],
+  spring: [
+    "春の陽だまりは、桜色だね。窓の外、少しずつ色づいてきたかな。",
+    "春の風は優しいね。花粉がつらい日は、窓のそばで少し空を見て、室内で体を伸ばそうね。",
+    "春は眠くなる季節。眠いときは15分だけお昼寝して、起きたらお水を飲もうね。"
+  ],
+  summer: [
+    "夏の陽だまりは元気いっぱい。暑い日は日陰で少し休んだら、お水を飲んで涼しく過ごそうね。",
+    "夏の空は青いね。水分補給、忘れないでね。猫ちゃんからのお願いだよ。",
+    "蝉の声が聞こえるかな。涼しい場所で少し休んで、水分を取ってから動こうね。"
+  ],
+  autumn: [
+    "秋の陽だまりは、金色だね。空が高くて、気持ちいい季節だよ。",
+    "秋は美味しいものが多いね。好きなもの、食べられたかな。",
+    "落ち葉の色、きれいだね。秋の夕方は少し寂しいけど、猫ちゃんがいるよ。"
+  ],
+  winter: [
+    "冬の陽だまりは、宝物みたいに暖かいね。暖かくして、まずは顔を洗って朝を始めようね。",
+    "寒い朝だね。もう、5分だけ寝ていよう。そのあと顔を洗おうか。",
+    "冬の空は澄んでるね。星がきれいに見える季節だよ。暖かくしてね。"
+  ]
+};
+
+/* 季節 × 時間帯の挨拶（春・夏・秋・冬 × 朝・昼・夜、各4通り） */
+var SEASON_TIME = {
+  spring: {
+    morning: [
+      "春の朝だね。窓のそばで少し空を見て、顔を洗ってみようか。",
+      "春は眠くなる朝もあるね。もう、5分だけ寝ていよう。そのあと、お水を飲んで起き上がろうね。",
+      "春の朝の光はやわらかいね。カーテンを開けて、深呼吸してから始めようか。",
+      "おはよう。春の朝だね。まず顔を洗って、朝ごはんを少し食べてみようか。"
+    ],
+    day: [
+      "春のお昼だね。少し休んだら、お昼ご飯を食べて、窓の外を眺めてみようか。",
+      "春の昼下がりだね。15分だけ目を閉じたら、起きてお水を飲もうね。",
+      "春の昼は、花の色を探したくなるね。少し外の空気を吸ってみようか。",
+      "こんにちは。春の風を感じる季節だね。肩をのび〜っと伸ばして、次の一歩を選ぼうね。"
+    ],
+    night: [
+      "春の夜だね。今日を振り返って、明日の服を置いてから眠ろうね。",
+      "春の夜は、少し肌寒く感じることもあるね。温かくして、パジャマに着替えようか。",
+      "こんばんは。春の一日、お疲れさま。深呼吸して、明日の肉球1つを考えてみようね。",
+      "春の夜だね。少し本や漫画を開いたら、目を閉じて休もうね。"
+    ]
+  },
+  summer: {
+    morning: [
+      "朝から暑いね。まずお水を飲んで、顔を洗ってみようか。",
+      "夏の朝だね。お水を飲んで、涼しい場所で少し深呼吸してから始めようか。",
+      "夏の朝は光が強いね。カーテンを少し開けて、朝ごはんを食べてみようか。",
+      "おはよう。夏の朝だね。顔を洗ってさっぱりしたら、今日の肉球1つを選ぼうね。"
+    ],
+    day: [
+      "夏のお昼だね。涼しい場所で少し休んだら、お水を飲んでお昼ご飯にしようか。",
+      "夏の昼は暑くなりやすいね。日陰や室内で体を伸ばして、次の一歩を選ぼうね。",
+      "こんにちは。夏の空の季節だね。水分を取って、少し外の空気を吸ってみようか。",
+      "夏の昼下がりだね。15分だけ目を閉じたら、起きてお水を飲もうね。"
+    ],
+    night: [
+      "夏の夜だね。お水を飲んで、パジャマに着替えて、明日の準備を少ししようね。",
+      "こんばんは。夏の一日、お疲れさま。涼しくして、深呼吸してから眠ろうね。",
+      "夏の夜は、虫の声が聞こえる季節だね。少し感想を書いたら、目を閉じて休もうね。",
+      "夏の夜だね。今日できたことを数えて、明日は肉球1つから始めようね。"
+    ]
+  },
+  autumn: {
+    morning: [
+      "秋の朝だね。窓を開けて少し空を見て、顔を洗ってみようか。",
+      "秋の朝は、空気が澄んで感じるね。温かいものを飲んで、小さく始めようか。",
+      "おはよう。秋の朝だね。深呼吸して、朝ごはんを食べてみようか。",
+      "秋は眠い朝もあるね。もう、5分だけ寝ていよう。そのあと起き上がってお水を飲もうね。"
+    ],
+    day: [
+      "秋のお昼だね。お昼ご飯を食べて、落ち葉の色を探してみようか。",
+      "秋の昼下がりだね。少し休んだら、外の空気を吸って体を伸ばそうね。",
+      "こんにちは。秋の空は高い季節だね。窓のそばで空を見て、次の一歩を選ぼうね。",
+      "秋の昼は、美味しいものが楽しみだね。好きなものを少し食べて、午後を始めようか。"
+    ],
+    night: [
+      "秋の夜だね。温かくして、今日を振り返ってから眠ろうね。",
+      "秋の夜は長く感じるね。少し本や漫画を開いたら、パジャマに着替えようか。",
+      "こんばんは。秋の一日、お疲れさま。明日の服を用意して、深呼吸しようね。",
+      "秋の夜だね。星が見える季節だよ。少し空を見たら、目を閉じて休もうね。"
+    ]
+  },
+  winter: {
+    morning: [
+      "寒い朝だね。温かいものを飲んでから、小さく始めようか。",
+      "冬の朝だね。もう、5分だけ寝ていよう。そのあと顔を洗って、朝を始めようか。",
+      "おはよう。冬の朝は布団が恋しいね。起き上がったら、温かくして朝ごはんにしようか。",
+      "冬の朝の光は、宝物みたいだね。カーテンを開けて、深呼吸してみようか。"
+    ],
+    day: [
+      "冬のお昼だね。温かいものを食べて、窓のそばで少し空を見てみようか。",
+      "冬の昼は、日差しが嬉しい季節だね。少し外の空気を吸って、体を伸ばそうね。",
+      "こんにちは。冬の昼だね。15分だけ目を閉じたら、起きて温かいものを飲もうね。",
+      "冬のお昼だね。お昼ご飯を食べて、次は肉球1つを選んでみようか。"
+    ],
+    night: [
+      "冬の夜だね。温かくして、パジャマに着替えて、明日の準備を少ししようね。",
+      "こんばんは。冬の一日、お疲れさま。温かいものを飲んで、深呼吸してから眠ろうね。",
+      "冬の夜は、星がきれいに見える季節だね。少し空を見たら、目を閉じて休もうね。",
+      "冬の夜だね。今日できたことを数えて、明日は肉球1つから小さく始めようね。"
+    ]
+  }
+};
+</script>
+
+<script>
+"use strict";
+/* ================= storage (on this device only) ================= */
+var store = {
+  get: function (key, fallback) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch (e) { return this._mem && this._mem[key] !== undefined ? this._mem[key] : fallback; }
+  },
+  set: function (key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); }
+    catch (e) { this._mem = this._mem || {}; this._mem[key] = value; }
+  }
+};
+var RECORDS_KEY = "hidamari.records.v1";
+var META_KEY = "hidamari.meta.v1";
+var records = store.get(RECORDS_KEY, {});
+var meta = store.get(META_KEY, { visits: [], recent: [] });
+if (!Array.isArray(meta.visits)) meta.visits = [];
+if (!Array.isArray(meta.recent)) meta.recent = [];
+
+function saveRecords() { store.set(RECORDS_KEY, records); }
+function saveMeta() { store.set(META_KEY, meta); }
+
+/* ================= dates ================= */
+function keyOf(d) {
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function dateOf(key) { var p = key.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function addDays(key, n) { var d = dateOf(key); d.setDate(d.getDate() + n); return keyOf(d); }
+var TODAY = keyOf(new Date());
+var viewDate = TODAY;
+var DOW = ["日", "月", "火", "水", "木", "金", "土"];
+
+function recordOf(key) {
+  if (!records[key]) records[key] = { checks: [], impression: "" };
+  if (!Array.isArray(records[key].checks)) records[key].checks = [];
+  if (typeof records[key].impression !== "string") records[key].impression = "";
+  return records[key];
+}
+
+/* ================= comment picker (shuffle-bag-ish: avoid recent) ================= */
+function pick(poolName, arr) {
+  var fresh = arr.filter(function (c) { return meta.recent.indexOf(poolName + "|" + c) === -1; });
+  var pool = fresh.length ? fresh : arr;
+  var chosen = pool[Math.floor(Math.random() * pool.length)];
+  meta.recent.push(poolName + "|" + chosen);
+  if (meta.recent.length > 24) meta.recent = meta.recent.slice(-24);
+  saveMeta();
+  return chosen;
+}
+function say(text) {
+  var el = document.getElementById("catMsg");
+  el.textContent = text;
+  el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+}
+function seasonName() {
+  var m = new Date().getMonth() + 1;
+  if (m >= 3 && m <= 5) return "spring";
+  if (m >= 6 && m <= 8) return "summer";
+  if (m >= 9 && m <= 11) return "autumn";
+  return "winter";
+}
+function timePool() {
+  var h = new Date().getHours();
+  if (h >= 5 && h < 11) return "morning";
+  if (h >= 11 && h < 18) return "day";
+  return "night";
+}
+function countPool(n) {
+  if (n === 0) return "zero";
+  if (n === 1) return "one";
+  if (n === 2) return "two";
+  if (n === 3) return "hanamaru";
+  return "many";
+}
+function saySeasonTime() {
+  var s = seasonName();
+  var t = timePool();
+  say(pick(s + "_" + t, SEASON_TIME[s][t]));
+}
+
+/* ================= render ================= */
+var sectionsEl = document.getElementById("sections");
+SECTIONS.forEach(function (sec) {
+  var wrap = document.createElement("section");
+  wrap.className = "section sec-" + sec.id;
+  var head = document.createElement("div");
+  head.className = "section-head";
+  head.innerHTML = '<span class="dot"></span><h2></h2><span class="sub"></span>';
+  head.querySelector("h2").textContent = sec.title;
+  head.querySelector(".sub").textContent = sec.sub;
+  wrap.appendChild(head);
+  var grid = document.createElement("div");
+  grid.className = "items";
+  sec.items.forEach(function (item) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "item";
+    btn.dataset.itemId = item.id;
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = '<span class="paw-wrap">' + pawSVG() + '</span><span><span class="label"></span>' +
+      (item.note ? '<span class="note"></span>' : "") + "</span>";
+    btn.querySelector(".label").textContent = item.label;
+    if (item.note) btn.querySelector(".note").textContent = item.note;
+    btn.addEventListener("click", function () { toggleItem(item.id); });
+    grid.appendChild(btn);
+  });
+  wrap.appendChild(grid);
+  sectionsEl.appendChild(wrap);
+});
+
+var progressPaws = document.getElementById("progressPaws");
+progressPaws.innerHTML = pawSVG("paw-slot") + pawSVG("paw-slot") + pawSVG("paw-slot");
+
+function render() {
+  var rec = recordOf(viewDate);
+  var d = dateOf(viewDate);
+  document.getElementById("dateMain").textContent =
+    (d.getMonth() + 1) + "月" + d.getDate() + "日（" + DOW[d.getDay()] + "）";
+  document.getElementById("dateSub").textContent =
+    viewDate === TODAY ? "きょうの陽だまり" : (viewDate === addDays(TODAY, -1) ? "きのうの陽だまり" : "あの日の陽だまり");
+  document.getElementById("nextDay").disabled = viewDate >= TODAY;
+  document.getElementById("prevDay").disabled = viewDate <= firstUseMonth() + "-01";
+  document.getElementById("goToday").disabled = viewDate === TODAY;
+
+  document.querySelectorAll(".item").forEach(function (btn) {
+    btn.setAttribute("aria-pressed", rec.checks.indexOf(btn.dataset.itemId) !== -1 ? "true" : "false");
+  });
+
+  var n = rec.checks.length;
+  var slots = progressPaws.querySelectorAll(".paw-slot");
+  slots.forEach(function (s, i) { s.classList.toggle("on", i < Math.min(n, 3)); });
+  var pt = document.getElementById("progressText");
+  var ps = document.getElementById("progressSub");
+  if (n === 0) { pt.textContent = "まだ肉球はないよ"; ps.textContent = "もう5分だけ休んだら、肉球1つから始めよう。次はどれにしようか。"; }
+  else if (n === 1) { pt.textContent = "肉球1つ、集まったよ"; ps.textContent = "次はどれにしようか。小さなもう1つを選んでみよう。"; }
+  else if (n === 2) { pt.textContent = "肉球2つ、集まったよ"; ps.textContent = "あと1つで花丸。少し休んだら、最後の1つを選んでみようか。"; }
+  else if (n === 3) { pt.textContent = "肉球3つ、花丸だよ！"; ps.textContent = "大優勝だね。明日の準備を少ししてから休もうね。"; }
+  else { pt.innerHTML = "花丸＋ボーナス肉球 <span class='bonus-paws'>" + (n - 3) + "つ</span>"; ps.textContent = "大豊作だね。疲れたら少し休んで、お水を飲もうね。"; }
+  document.getElementById("hanamaruBadge").classList.toggle("show", n >= 3);
+
+  var ta = document.getElementById("impression");
+  if (ta.value !== rec.impression) ta.value = rec.impression;
+
+  renderHistory();
+  renderWidget();
+}
+
+/* ================= calendar ================= */
+var calCursor = TODAY.slice(0, 7); /* "YYYY-MM" */
+function firstUseMonth() {
+  var candidates = [TODAY];
+  meta.visits.forEach(function (v) { candidates.push(v); });
+  Object.keys(records).forEach(function (k) { candidates.push(k); });
+  if (meta.firstUse) candidates.push(meta.firstUse);
+  candidates.sort();
+  return candidates[0].slice(0, 7);
+}
+function shiftMonth(ym, n) {
+  var p = ym.split("-");
+  var d = new Date(+p[0], +p[1] - 1 + n, 1);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+}
+function renderHistory() {
+  var grid = document.getElementById("calGrid");
+  var p = calCursor.split("-");
+  var year = +p[0], month = +p[1];
+  document.getElementById("calMonth").textContent = year + "年" + month + "月";
+  document.getElementById("prevMonth").disabled = calCursor <= firstUseMonth();
+  document.getElementById("nextMonth").disabled = calCursor >= TODAY.slice(0, 7);
+  grid.innerHTML = "";
+  DOW.forEach(function (dow, i) {
+    var el = document.createElement("div");
+    el.className = "cal-dow" + (i === 0 ? " sun" : i === 6 ? " sat" : "");
+    el.textContent = dow;
+    grid.appendChild(el);
+  });
+  var first = new Date(year, month - 1, 1);
+  var daysInMonth = new Date(year, month, 0).getDate();
+  for (var b = 0; b < first.getDay(); b++) {
+    var blank = document.createElement("div");
+    blank.className = "cal-cell blank";
+    grid.appendChild(blank);
+  }
+  for (var day = 1; day <= daysInMonth; day++) {
+    (function (day) {
+      var key = year + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+      var rec = records[key];
+      var n = rec && Array.isArray(rec.checks) ? rec.checks.length : 0;
+      var hasText = !!(rec && rec.impression && rec.impression.trim());
+      var cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "cal-cell" +
+        (key === viewDate ? " selected" : "") +
+        (key === TODAY ? " is-today" : "") +
+        (key > TODAY ? " future" : "") +
+        (n >= 3 ? " has-hana" : "");
+      cell.disabled = key > TODAY;
+      var marks = "";
+      if (n >= 3) marks = hanamaruSVG("hana-mini");
+      else if (n > 0) { for (var j = 0; j < n; j++) marks += pawSVG(); }
+      else if (hasText) marks = '<span style="font-size:13px" aria-hidden="true">✎</span>';
+      cell.innerHTML = '<span class="dnum">' + day + '</span><span class="marks">' + marks + "</span>";
+      cell.setAttribute("aria-label",
+        month + "月" + day + "日" +
+        (n >= 3 ? "、花丸の日" : n > 0 ? "、肉球" + n + "つの日" : hasText ? "、感想を書いた日" : "、まだ肉球のない日"));
+      cell.addEventListener("click", function () {
+        viewDate = key; render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      grid.appendChild(cell);
+    })(day);
+  }
+}
+document.getElementById("prevMonth").addEventListener("click", function () {
+  if (calCursor > firstUseMonth()) { calCursor = shiftMonth(calCursor, -1); renderHistory(); }
+});
+document.getElementById("nextMonth").addEventListener("click", function () {
+  if (calCursor < TODAY.slice(0, 7)) { calCursor = shiftMonth(calCursor, 1); renderHistory(); }
+});
+
+function renderWidget() {
+  var rec = recordOf(TODAY);
+  var n = rec.checks.length;
+  var wp = document.getElementById("wPaws");
+  wp.innerHTML = "";
+  for (var i = 0; i < 3; i++) {
+    var s = document.createElement("span");
+    s.innerHTML = pawSVG(i < Math.min(n, 3) ? "on" : "");
+    wp.appendChild(s.firstChild);
+  }
+  document.getElementById("wMsg").textContent =
+    n >= 3 ? "きょうは花丸だよ！" :
+    n === 2 ? "肉球2つ。あと1つで花丸だよ。" :
+    n === 1 ? "肉球1つ、集まったよ。次はどれにしようか。" :
+    "きょうも小さく始めよう。肉球1つからでいいよ、次はどれにしようか。";
+}
+
+/* ================= actions ================= */
+function toggleItem(id) {
+  var rec = recordOf(viewDate);
+  var idx = rec.checks.indexOf(id);
+  if (idx === -1) {
+    rec.checks.push(id);
+    saveRecords(); render();
+    if (rec.checks.length === 3 && viewDate === TODAY) {
+      var msg = pick("hanamaru", COMMENTS.hanamaru);
+      say(msg);
+      celebrate(msg);
+    } else if (ITEM_COMMENTS[id]) {
+      say(pick("item:" + id, ITEM_COMMENTS[id]));
+    }
+  } else {
+    rec.checks.splice(idx, 1);
+    saveRecords(); render();
+    say(pick("uncheck", COMMENTS.uncheck));
+  }
+}
+
+var celebrateEl = document.getElementById("celebrate");
+function celebrate(msg) {
+  document.getElementById("celebrateText").textContent = msg;
+  celebrateEl.classList.add("show");
+  for (var i = 0; i < 14; i++) {
+    var p = document.createElement("div");
+    p.className = "confetti-paw";
+    p.innerHTML = pawSVG();
+    var size = 18 + Math.random() * 26;
+    p.style.width = size + "px"; p.style.height = size + "px";
+    p.style.left = (Math.random() * 96) + "vw";
+    p.style.top = "-40px";
+    p.style.opacity = ".85";
+    p.style.animationDuration = (1.6 + Math.random() * 1.6) + "s";
+    p.style.animationDelay = (Math.random() * .5) + "s";
+    document.body.appendChild(p);
+    (function (el) { setTimeout(function () { el.remove(); }, 4200); })(p);
+  }
+}
+document.getElementById("celebrateClose").addEventListener("click", function () { celebrateEl.classList.remove("show"); });
+celebrateEl.addEventListener("click", function (e) { if (e.target === celebrateEl) celebrateEl.classList.remove("show"); });
+
+document.getElementById("prevDay").addEventListener("click", function () { viewDate = addDays(viewDate, -1); calCursor = viewDate.slice(0, 7); render(); });
+document.getElementById("nextDay").addEventListener("click", function () { if (viewDate < TODAY) { viewDate = addDays(viewDate, 1); calCursor = viewDate.slice(0, 7); render(); } });
+document.getElementById("goToday").addEventListener("click", function () { viewDate = TODAY; calCursor = TODAY.slice(0, 7); render(); });
+
+var impressionEl = document.getElementById("impression");
+var saveTimer = null;
+impressionEl.addEventListener("input", function () {
+  var rec = recordOf(viewDate);
+  rec.impression = impressionEl.value;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function () {
+    saveRecords();
+    document.getElementById("savedNote").textContent = rec.impression.trim() ? "この端末に保存したよ" : "";
+  }, 400);
+});
+
+document.getElementById("reportBtn").addEventListener("click", function () {
+  var rec = recordOf(viewDate);
+  rec.impression = impressionEl.value;
+  saveRecords();
+  var n = rec.checks.length;
+  var hasText = rec.impression.trim().length > 0;
+  var roll = Math.random();
+  if (hasText && roll < 0.55) say(pick("impression", COMMENTS.impression));
+  else if (roll < 0.68) { var s = seasonName(); say(pick(s, COMMENTS[s])); }
+  else say(pick(countPool(n), COMMENTS[countPool(n)]));
+  document.querySelector(".cat-say").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+/* ================= first greeting ================= */
+(function init() {
+  if (!meta.firstUse) { meta.firstUse = TODAY; saveMeta(); }
+  var lastVisit = meta.visits.length ? meta.visits[meta.visits.length - 1] : null;
+  var gapDays = lastVisit ? Math.round((dateOf(TODAY) - dateOf(lastVisit)) / 86400000) : 0;
+  if (meta.visits.indexOf(TODAY) === -1) {
+    meta.visits.push(TODAY);
+    if (meta.visits.length > 60) meta.visits = meta.visits.slice(-60);
+    saveMeta();
+  }
+  var streak = 0, cursor = TODAY;
+  while (meta.visits.indexOf(cursor) !== -1) { streak++; cursor = addDays(cursor, -1); }
+
+  render();
+  var n = recordOf(TODAY).checks.length;
+  if (lastVisit && gapDays >= 3) say(pick("comeback", COMMENTS.comeback));
+  else if (streak >= 3 && Math.random() < 0.6) say(pick("streak", COMMENTS.streak));
+  else if (n > 0) say(pick(countPool(n), COMMENTS[countPool(n)]));
+  else {
+    /* 肉球0個のときは季節×時間帯の挨拶を中心に。特に朝は出やすくする */
+    var t = timePool();
+    var seasonTimeChance = t === "morning" ? 0.9 : 0.75;
+    if (Math.random() < seasonTimeChance) saySeasonTime();
+    else if (Math.random() < 0.5) { var s = seasonName(); say(pick(s, COMMENTS[s])); }
+    else say(pick(t, COMMENTS[t]));
+  }
+})();
+</script>
+<script>
+/* GitHub Pages 配布版：オフラインでも開けるようにする。更新が来たら1回だけ再読み込み。 */
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", function () {
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register("sw.js").then(function (reg) { return reg.update(); }).catch(function () {});
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (hadController) { hadController = false; location.reload(); }
+    });
+  });
+}
+</script>
+</body>
+</html>
