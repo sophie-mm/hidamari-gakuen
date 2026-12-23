@@ -1,9 +1,9 @@
-/* 陽だまり学園 service worker (GitHub Pages 配布版用)
+/* 陽だまり学園(これできたよ版) service worker (GitHub Pages 配布版用)
    zip ではこのファイルをリポジトリ直下に sw.js として置く。
    更新が届くよう、ページ本体はネットワーク優先（取れたら最新、ダメならキャッシュ）。 */
 "use strict";
 
-var CACHE = "hidamari-cache-v1";
+var CACHE = "hidamari-cache-v2";
 var PRECACHE = [
   "./",
   "./index.html",
