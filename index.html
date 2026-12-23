@@ -8,12 +8,12 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="陽だまり学園" />
+<meta name="apple-mobile-web-app-title" content="陽だまり学園(これできたよ版)" />
 <link rel="manifest" href="assets/manifest.webmanifest" />
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-<title>陽だまり学園</title>
+<title>陽だまり学園(これできたよ版)</title>
 <script id="hatch-space-target">
   (() => {
     const params = new URLSearchParams(location.hash.slice(1));
@@ -104,6 +104,7 @@
     font-size: clamp(34px, 6vw, 50px); line-height: 1.15; margin: 0 0 8px; letter-spacing: .04em;
   }
   .hero h1 .sun { color: var(--accent); }
+  .hero h1 .version { display: block; font-size: .42em; letter-spacing: .06em; color: var(--accent-ink); margin-top: 4px; }
   .hero p.lead { margin: 0 0 16px; color: var(--ink-soft); font-size: 16px; line-height: 1.75; font-weight: 700; }
   .rule {
     display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
@@ -337,7 +338,12 @@
     height: 100dvh; padding: 24px; color: var(--ink);
     font-family: "Zen Maru Gothic", sans-serif;
   }
-  #widget .w-title { font-family: "Kaisei Decol", serif; font-size: 20px; font-weight: 700; }
+  #widget .w-title { font-family: "Kaisei Decol", serif; font-size: 18px; line-height: 1.35; font-weight: 700; }
+  #widget .w-version { display: block; font-size: .68em; color: var(--accent-ink); }
+  html[data-hatch-size="small"] #widget { padding: 16px 24px; gap: 4px; }
+  html[data-hatch-size="small"] #widget .w-title { font-size: 16px; }
+  html[data-hatch-size="small"] #widget .w-paws svg { width: 26px; height: 26px; }
+  html[data-hatch-size="small"] #widget .w-msg { font-size: 12.5px; line-height: 1.5; }
   #widget .w-paws { display: flex; gap: 6px; }
   #widget .w-paws svg { width: 34px; height: 34px; color: var(--line); }
   #widget .w-paws svg.on { color: var(--paw-deep); }
@@ -351,8 +357,8 @@
 </head>
 <body>
 
-<section id="widget" aria-label="陽だまり学園ウィジェット">
-  <div class="w-title">陽だまり学園</div>
+<section id="widget" aria-label="陽だまり学園(これできたよ版)ウィジェット">
+  <div class="w-title">陽だまり学園<span class="w-version">(これできたよ版)</span></div>
   <div class="w-paws" id="wPaws"></div>
   <div class="w-msg" id="wMsg">きょうも小さく始めよう。肉球3つで花丸だよ。</div>
 </section>
@@ -360,7 +366,7 @@
 <main class="wrap">
   <header class="hero">
     <div class="hero-text">
-      <h1><span class="sun">陽だまり</span>学園</h1>
+      <h1><span class="sun">陽だまり</span>学園<span class="version">(これできたよ版)</span></h1>
       <p class="lead">ここは、少しずつ生活リズムを整える学園。<br>できた小さなことに肉球スタンプをぽんっと押して、次の一歩を見つけよう。</p>
       <span class="rule"><span data-paw-icon></span>肉球3つで、花丸だよ</span>
     </div>
