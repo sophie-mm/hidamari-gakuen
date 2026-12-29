@@ -3,7 +3,7 @@
    更新が届くよう、ページ本体はネットワーク優先（取れたら最新、ダメならキャッシュ）。 */
 "use strict";
 
-var CACHE = "hidamari-cache-v2";
+var CACHE = "hidamari-cache-v3";
 var PRECACHE = [
   "./",
   "./index.html",
